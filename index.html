@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pancasila: Kompas Ideologis Indonesia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Harmony -->
+    <!-- Application Structure Plan: The application is structured around a central, interactive hub representing the five Pancasila principles. This non-linear, thematic design was chosen over a simple text layout to transform the essay's linear argument into an exploratory experience. Users can select any principle in any order, which dynamically updates a content panel. This structure enhances user engagement and understanding by breaking down complex information into digestible, interconnected parts, focusing on the core relationship between each principle and the national crises that arise from neglecting it. -->
+    <!-- Visualization & Content Choices: Report Info: Each paragraph links a Pancasila principle to specific national crises (e.g., corruption, intolerance). -> Goal: Organize, Inform, Compare. -> Viz/Presentation Method: An interactive diagram of Pancasila symbols (built with HTML/CSS) serves as the main navigation. Clicking a symbol updates a dedicated text content block and reveals a case study modal. -> Interaction: On-click event listeners trigger JavaScript to display the relevant text and modal, highlighting the active principle. This allows users to explore the cause-and-effect relationships outlined in the essay. -> Justification: This interactive model is more engaging than static text and visually reinforces the essay's central thesis. It makes the abstract concepts more accessible. -> Library/Method: Vanilla JS for interaction, Tailwind CSS for layout and styling. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            padding-top: 64px; /* Space for fixed navbar */
+        }
+        .principle-icon {
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        .principle-icon.active {
+            transform: scale(1.1);
+            background-color: #fcd34d; /* amber-300 */
+            border-color: #fbbf24; /* amber-400 */
+            box-shadow: 0 4px_14px 0 rgba(0, 0, 0, 0.1);
+        }
+        .content-fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .modal-backdrop {
+            transition: opacity 0.3s ease;
+        }
+        .modal-content {
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800">
+
+    <nav class="bg-white/80 backdrop-blur-lg shadow-md fixed top-0 left-0 right-0 z-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-center h-16">
+                <span class="text-xl font-bold text-stone-800">Pancasila & Krisis Indonesia</span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+
+        <header class="text-center mb-10 md:mb-16">
+            <h1 class="text-3xl md:text-5xl font-bold text-stone-900">Kompas Ideologis Indonesia</h1>
+            <p class="mt-3 md:mt-4 text-lg md:text-xl text-stone-600 max-w-3xl mx-auto">Menavigasi Krisis Bangsa Melalui Nilai-Nilai Pancasila</p>
+        </header>
+
+        <main>
+            <section id="intro" class="text-center max-w-4xl mx-auto mb-12">
+                <p class="text-base md:text-lg leading-relaxed">
+                    Indonesia sering menghadapi berbagai krisis, mulai dari ekonomi, politik, hingga sosial. Tantangan-tantangan ini seringkali berakar dari pengabaian terhadap filosofi dasar bangsa: Pancasila. Aplikasi interaktif ini akan mengupas setiap sila Pancasila, menunjukkan bagaimana penyimpangan dari nilai-nilainya dapat memicu krisis, dan bagaimana kembali ke jati diri bangsa adalah kunci untuk membangun masa depan yang lebih tangguh.
+                </p>
+            </section>
+
+            <section id="interactive-core" class="flex flex-col lg:flex-row gap-8 lg:gap-12 items-start">
+                
+                <div id="pancasila-nav" class="w-full lg:w-1/3 flex flex-row flex-wrap justify-center lg:flex-col items-center gap-4 p-4">
+                    <div onclick="updateContent(0)" data-id="0" class="principle-icon active w-24 h-24 md:w-32 md:h-32 cursor-pointer bg-white rounded-full shadow-lg flex flex-col items-center justify-center p-3 text-center hover:shadow-xl transition-shadow">
+                        <div class="text-3xl md:text-4xl">⭐</div>
+                        <span class="text-xs md:text-sm font-semibold mt-1">Ketuhanan</span>
+                    </div>
+                    <div onclick="updateContent(1)" data-id="1" class="principle-icon w-24 h-24 md:w-32 md:h-32 cursor-pointer bg-white rounded-full shadow-lg flex flex-col items-center justify-center p-3 text-center hover:shadow-xl transition-shadow">
+                        <div class="text-3xl md:text-4xl">⛓️</div>
+                        <span class="text-xs md:text-sm font-semibold mt-1">Kemanusiaan</span>
+                    </div>
+                    <div onclick="updateContent(2)" data-id="2" class="principle-icon w-24 h-24 md:w-32 md:h-32 cursor-pointer bg-white rounded-full shadow-lg flex flex-col items-center justify-center p-3 text-center hover:shadow-xl transition-shadow">
+                        <div class="text-3xl md:text-4xl">🌳</div>
+                        <span class="text-xs md:text-sm font-semibold mt-1">Persatuan</span>
+                    </div>
+                    <div onclick="updateContent(3)" data-id="3" class="principle-icon w-24 h-24 md:w-32 md:h-32 cursor-pointer bg-white rounded-full shadow-lg flex flex-col items-center justify-center p-3 text-center hover:shadow-xl transition-shadow">
+                        <div class="text-3xl md:text-4xl">🐃</div>
+                        <span class="text-xs md:text-sm font-semibold mt-1">Kerakyatan</span>
+                    </div>
+                    <div onclick="updateContent(4)" data-id="4" class="principle-icon w-24 h-24 md:w-32 md:h-32 cursor-pointer bg-white rounded-full shadow-lg flex flex-col items-center justify-center p-3 text-center hover:shadow-xl transition-shadow">
+                        <div class="text-3xl md:text-4xl">🌾</div>
+                        <span class="text-xs md:text-sm font-semibold mt-1">Keadilan Sosial</span>
+                    </div>
+                </div>
+
+                <div id="content-display" class="w-full lg:w-2/3 bg-white rounded-2xl shadow-xl p-6 md:p-8 min-h-[30rem]">
+                </div>
+
+            </section>
+            
+            <section id="conclusion" class="mt-12 md:mt-16 text-center max-w-4xl mx-auto">
+                 <h2 class="text-2xl md:text-3xl font-bold text-stone-900 mb-4">Jalan Menuju Ketangguhan</h2>
+                 <p class="text-base md:text-lg leading-relaxed">
+                    Berbagai krisis yang dihadapi Indonesia pada dasarnya adalah tantangan moral dan ideologis. Hal ini menunjukkan adanya kesenjangan antara cita-cita Pancasila dengan kenyataan di lapangan. Untuk melewati masa-masa sulit ini, Indonesia harus kembali kepada filosofi dasarnya. Dengan menginternalisasi nilai-nilai moralitas agama, martabat manusia, persatuan nasional, demokrasi musyawarah, dan keadilan sosial, bangsa ini dapat membangun masa depan yang lebih tangguh, stabil, dan sejahtera bagi seluruh warganya.
+                 </p>
+            </section>
+        </main>
+    </div>
+
+    <div id="modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
+        <div id="modal-backdrop" class="fixed inset-0 bg-black/50 modal-backdrop"></div>
+        <div id="modal-content" class="bg-white rounded-lg shadow-2xl w-full max-w-lg mx-auto z-10 transform scale-95 opacity-0 modal-content">
+        </div>
+    </div>
+
+    <script>
+        const contentData = [
+            {
+                title: "Sila 1: Ketuhanan Yang Maha Esa",
+                ideal: "Menjunjung tinggi nilai-nilai agama dan moral dalam kehidupan publik, mendorong integritas dan etika dalam pemerintahan.",
+                crisisTitle: "Akar Krisis: Intoleransi & Korupsi",
+                crisisText: "Ketika sila ini disalahartikan, ia dapat memicu intoleransi beragama dan konflik sektarian yang memecah belah masyarakat. Di sisi lain, pengabaian nilai spiritual dalam kepemimpinan membuka jalan bagi praktik korupsi yang merusak, merampas hak publik, dan menjerumuskan bangsa ke dalam krisis ekonomi dan etika.",
+                caseStudy: {
+                    title: "Studi Kasus: Korupsi Dana Bantuan Sosial",
+                    text: "Penyelewengan dana bantuan sosial oleh oknum pejabat adalah contoh nyata pengabaian nilai Ketuhanan. Tindakan ini tidak hanya melanggar hukum negara, tetapi juga hukum moral dan agama, karena mengkhianati amanah untuk menolong sesama yang membutuhkan, menunjukkan krisis integritas yang mendalam."
+                }
+            },
+            {
+                title: "Sila 2: Kemanusiaan yang Adil dan Beradab",
+                ideal: "Menegakkan martabat, hak asasi, dan kesetaraan setiap manusia tanpa terkecuali.",
+                crisisTitle: "Akar Krisis: Ketidakadilan & Diskriminasi",
+                crisisText: "Krisis seringkali berakar pada kegagalan menegakkan nilai ini. Korupsi yang merajalela adalah tindakan yang sangat tidak manusiawi karena merampas sumber daya untuk kesejahteraan publik. Isu ketidaksetaraan sosial dan diskriminasi terhadap kelompok minoritas juga menunjukkan kegagalan untuk memperlakukan setiap warga negara secara adil dan beradab.",
+                caseStudy: {
+                    title: "Studi Kasus: Pelanggaran Hak Asasi Manusia",
+                    text: "Kasus-kasus kekerasan atau diskriminasi terhadap kelompok minoritas, baik etnis maupun agama, merupakan pelanggaran langsung terhadap prinsip kemanusiaan. Ketika aparat atau masyarakat gagal melindungi hak setiap individu untuk hidup aman dan dihormati, ini menciptakan krisis kepercayaan dan perpecahan sosial."
+                }
+            },
+            {
+                title: "Sila 3: Persatuan Indonesia",
+                ideal: "Menjaga keutuhan bangsa yang beragam dengan memastikan pembangunan yang merata dan rasa keadilan bagi semua daerah.",
+                crisisTitle: "Akar Krisis: Disintegrasi & Ketimpangan Regional",
+                crisisText: "Krisis muncul ketika persatuan terancam oleh sentimen kedaerahan, separatisme, atau ketegangan etnis. Gerakan-gerakan ini seringkali didorong oleh perasaan ketidakadilan dan marjinalisasi, menandakan bahwa semangat persatuan yang sejati—yang menuntut pembangunan merata—belum sepenuhnya terwujud.",
+                caseStudy: {
+                    title: "Studi Kasus: Gerakan Separatisme",
+                    text: "Munculnya gerakan separatisme di beberapa daerah seringkali dipicu oleh ketidakpuasan terhadap ketimpangan pembangunan dan distribusi sumber daya. Ini adalah krisis persatuan yang menunjukkan bahwa rasa keadilan belum dirasakan secara merata, sehingga identitas kedaerahan menjadi lebih kuat daripada identitas nasional."
+                }
+            },
+            {
+                title: "Sila 4: Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan",
+                ideal: "Memprioritaskan pengambilan keputusan melalui musyawarah untuk mufakat, mengutamakan kepentingan bersama di atas kepentingan kelompok.",
+                crisisTitle: "Akar Krisis: Politik Transaksional & Ketidakpercayaan Publik",
+                crisisText: "Krisis politik sering timbul ketika prinsip musyawarah diabaikan demi politik kekuasaan dan transaksi kepentingan sempit. Akibatnya adalah ketidakstabilan politik, kebijakan yang tidak melayani rakyat, dan lunturnya kepercayaan publik terhadap institusi demokrasi. Ini menghambat kemampuan negara untuk mengatasi tantangan secara efektif.",
+                caseStudy: {
+                    title: "Studi Kasus: Kebuntuan Politik (Deadlock)",
+                    text: "Proses legislasi yang macet karena partai politik lebih mementingkan agenda kelompoknya daripada mencari solusi bersama adalah cerminan krisis demokrasi. Ketika musyawarah gagal dan digantikan oleh voting yang memecah belah atau lobi-lobi tertutup, kepercayaan rakyat terhadap wakilnya akan terkikis."
+                }
+            },
+            {
+                title: "Sila 5: Keadilan Sosial bagi Seluruh Rakyat Indonesia",
+                ideal: "Menciptakan tatanan masyarakat yang adil dan makmur dengan distribusi kekayaan yang merata dan perlindungan bagi yang lemah.",
+                crisisTitle: "Akar Krisis: Ketimpangan Ekonomi & Kerawanan Sosial",
+                crisisText: "Ketimpangan ekonomi adalah salah satu masalah paling mendasar. Ketika sebagian kecil penduduk menguasai sebagian besar kekayaan, hal itu menciptakan kemiskinan dan kecemburuan sosial yang dapat dengan mudah meledak menjadi kerusuhan. Krisis keadilan sosial terlihat dari perjuangan kaum tani, nelayan, dan buruh yang belum merasakan janji kemerdekaan.",
+                caseStudy: {
+                    title: "Studi Kasus: Konflik Agraria",
+                    text: "Sengketa lahan antara korporasi besar dengan masyarakat adat atau petani kecil adalah wujud nyata krisis keadilan sosial. Ketika akses terhadap sumber daya (tanah, air) tidak merata dan hukum lebih tajam ke bawah, ini menunjukkan bahwa prinsip keadilan untuk semua belum terwujud dalam pilar ekonomi bangsa."
+                }
+            }
+        ];
+
+        const contentDisplay = document.getElementById('content-display');
+        const principleIcons = document.querySelectorAll('.principle-icon');
+        const modal = document.getElementById('modal');
+        const modalBackdrop = document.getElementById('modal-backdrop');
+        const modalContent = document.getElementById('modal-content');
+
+        function showCaseStudy(index) {
+            const data = contentData[index].caseStudy;
+            modalContent.innerHTML = `
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-xl font-bold text-stone-800">${data.title}</h3>
+                        <button onclick="closeModal()" class="text-stone-500 hover:text-stone-800 transition-colors">&times;</button>
+                    </div>
+                    <p class="text-stone-600 leading-relaxed">${data.text}</p>
+                </div>
+            `;
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modalBackdrop.classList.remove('opacity-0');
+                modalContent.classList.remove('scale-95', 'opacity-0');
+                modalContent.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            modalBackdrop.classList.add('opacity-0');
+            modalContent.classList.remove('scale-100', 'opacity-100');
+            modalContent.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        function updateContent(index) {
+            const data = contentData[index];
+            
+            contentDisplay.innerHTML = `
+                <div class="content-fade-in">
+                    <h2 class="text-2xl md:text-3xl font-bold text-amber-500 mb-2">${data.title}</h2>
+                    <p class="text-base md:text-lg italic text-stone-600 mb-6">"${data.ideal}"</p>
+                    
+                    <div class="border-t border-stone-200 pt-4">
+                        <h3 class="text-xl md:text-2xl font-semibold text-stone-800 mb-3">${data.crisisTitle}</h3>
+                        <p class="text-base leading-relaxed text-stone-700">${data.crisisText}</p>
+                        <button onclick="showCaseStudy(${index})" class="mt-6 bg-amber-400 text-stone-900 font-bold py-2 px-4 rounded-lg hover:bg-amber-500 transition-colors shadow hover:shadow-md">
+                            Lihat Studi Kasus
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            principleIcons.forEach(icon => {
+                icon.classList.remove('active');
+                if (parseInt(icon.dataset.id) === index) {
+                    icon.classList.add('active');
+                }
+            });
+        }
+        
+        modalBackdrop.addEventListener('click', closeModal);
+
+        document.addEventListener('DOMContentLoaded', () => {
+            updateContent(0);
+        });
+    </script>
+</body>
+</html>
